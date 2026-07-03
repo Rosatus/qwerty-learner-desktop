@@ -4,29 +4,25 @@ import { LoadingUI } from '@/components/Loading'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { SortingState } from '@tanstack/react-table'
 import { flexRender, getCoreRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 
 interface DataTableProps {
   data: ErrorColumn[]
   isLoading: boolean
   error: unknown
-  onDelete: (word: string) => Promise<void>
 }
 
-export function ErrorTable({ data, isLoading, error, onDelete }: DataTableProps) {
+export function ErrorTable({ data, isLoading, error }: DataTableProps) {
   const [sorting, setSorting] = useState<SortingState>([])
-  const columns = useMemo(() => errorColumns(onDelete), [onDelete])
-
   const table = useReactTable({
     data,
-    columns,
+    columns: errorColumns,
     getCoreRowModel: getCoreRowModel(),
     onSortingChange: setSorting,
     getSortedRowModel: getSortedRowModel(),
     state: {
       sorting,
     },
-    autoResetPageIndex: true,
   })
 
   return (
@@ -57,25 +53,23 @@ export function ErrorTable({ data, isLoading, error, onDelete }: DataTableProps)
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
-                {row.getVisibleCells().map((cell) => {
-                  return (
-                    <TableCell
-                      key={cell.id}
-                      {...{
-                        style: {
-                          width: cell.column.getSize(),
-                        },
-                      }}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  )
-                })}
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    {...{
+                      style: {
+                        width: cell.column.getSize(),
+                      },
+                    }}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
               </TableRow>
             ))
           ) : (
             <TableRow>
-              <TableCell colSpan={table.getAllColumns().length} className="h-[22rem] text-center">
+              <TableCell colSpan={errorColumns.length} className="h-[28rem] text-center">
                 {isLoading ? <LoadingUI /> : error ? '好像遇到错误啦！尝试刷新下' : '暂无数据, 快去练习吧！'}
               </TableCell>
             </TableRow>

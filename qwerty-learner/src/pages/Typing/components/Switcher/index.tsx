@@ -7,7 +7,7 @@ import Setting from '../Setting'
 import SoundSwitcher from '../SoundSwitcher'
 import WordDictationSwitcher from '../WordDictationSwitcher'
 import Tooltip from '@/components/Tooltip'
-import { isOpenDarkModeAtom } from '@/store'
+import { isOpenDarkModeAtom, isTuiModeAtom } from '@/store'
 import { CTRL } from '@/utils'
 import { useAtom } from 'jotai'
 import { useContext } from 'react'
@@ -16,9 +16,11 @@ import IconMoon from '~icons/heroicons/moon-solid'
 import IconSun from '~icons/heroicons/sun-solid'
 import IconLanguage from '~icons/tabler/language'
 import IconLanguageOff from '~icons/tabler/language-off'
+import IconTerminal2 from '~icons/tabler/terminal-2'
 
 export default function Switcher() {
   const [isOpenDarkMode, setIsOpenDarkMode] = useAtom(isOpenDarkModeAtom)
+  const [isTuiMode, setIsTuiMode] = useAtom(isTuiModeAtom)
   const { state, dispatch } = useContext(TypingContext) ?? {}
 
   const changeDarkModeState = () => {
@@ -31,10 +33,23 @@ export default function Switcher() {
     }
   }
 
+  const changeTuiModeState = () => {
+    setIsTuiMode((old) => !old)
+  }
+
   useHotkeys(
     'ctrl+shift+v',
     () => {
       changeTransVisibleState()
+    },
+    { enableOnFormTags: true, preventDefault: true },
+    [],
+  )
+
+  useHotkeys(
+    'ctrl+shift+t',
+    () => {
+      changeTuiModeState()
     },
     { enableOnFormTags: true, preventDefault: true },
     [],
@@ -86,6 +101,19 @@ export default function Switcher() {
           aria-label="开关深色模式"
         >
           {isOpenDarkMode ? <IconMoon className="icon" /> : <IconSun className="icon" />}
+        </button>
+      </Tooltip>
+      <Tooltip className="h-7 w-7" content={`开关 TUI 小窗模式（${CTRL} + Shift + T）`}>
+        <button
+          className={`p-[2px] text-lg ${isTuiMode ? 'text-emerald-500' : 'text-gray-500'} focus:outline-none`}
+          type="button"
+          onClick={(e) => {
+            changeTuiModeState()
+            e.currentTarget.blur()
+          }}
+          aria-label={`开关 TUI 小窗模式（${CTRL} + Shift + T）`}
+        >
+          <IconTerminal2 className="icon" />
         </button>
       </Tooltip>
       <Tooltip className="h-7 w-7" content="指法图示">

@@ -1,6 +1,7 @@
 import styles from './index.module.css'
 import { defaultFontSizeConfig } from '@/constants'
-import { fontSizeConfigAtom } from '@/store'
+import { fontSizeConfigAtom, isTuiModeAtom } from '@/store'
+import { Switch } from '@headlessui/react'
 import * as ScrollArea from '@radix-ui/react-scroll-area'
 import * as Slider from '@radix-ui/react-slider'
 import { useAtom } from 'jotai'
@@ -8,6 +9,7 @@ import { useCallback } from 'react'
 
 export default function ViewSetting() {
   const [fontSizeConfig, setFontsizeConfig] = useAtom(fontSizeConfigAtom)
+  const [isTuiMode, setIsTuiMode] = useAtom(isTuiModeAtom)
 
   const onChangeForeignFontSize = useCallback(
     (value: [number]) => {
@@ -33,10 +35,30 @@ export default function ViewSetting() {
     setFontsizeConfig({ ...defaultFontSizeConfig })
   }, [setFontsizeConfig])
 
+  const onToggleTuiMode = useCallback(
+    (checked: boolean) => {
+      setIsTuiMode(checked)
+    },
+    [setIsTuiMode],
+  )
+
   return (
     <ScrollArea.Root className="flex-1 select-none overflow-y-auto ">
       <ScrollArea.Viewport className="h-full w-full px-3">
         <div className={styles.tabContent}>
+          <div className={styles.section}>
+            <span className={styles.sectionLabel}>界面模式</span>
+            <span className={styles.sectionDescription}>开启后，主练习界面会切换为适合小窗口的终端风格</span>
+            <div className={styles.switchBlock}>
+              <Switch checked={isTuiMode} onChange={onToggleTuiMode} className="switch-root">
+                <span aria-hidden="true" className="switch-thumb" />
+              </Switch>
+              <span className="text-right text-xs font-normal leading-tight text-gray-600">{`TUI 小窗模式已${
+                isTuiMode ? '开启' : '关闭'
+              }`}</span>
+            </div>
+          </div>
+
           <div className={styles.section}>
             <span className={styles.sectionLabel}>字体设置</span>
             <div className={styles.block}>

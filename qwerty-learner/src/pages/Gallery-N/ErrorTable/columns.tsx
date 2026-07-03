@@ -1,9 +1,7 @@
 import type { TErrorWordData } from '../hooks/useErrorWords'
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ColumnDef } from '@tanstack/react-table'
 import PhArrowsDownUpFill from '~icons/ph/arrows-down-up-fill'
-import DeleteIcon from '~icons/weui/delete-filled'
 
 export type ErrorColumn = {
   word: string
@@ -12,7 +10,7 @@ export type ErrorColumn = {
   errorChar: string[]
 }
 
-export const errorColumns = (onDelete: (word: string) => Promise<void>): ColumnDef<ErrorColumn>[] => [
+export const errorColumns: ColumnDef<ErrorColumn>[] = [
   {
     accessorKey: 'word',
     size: 100,
@@ -41,42 +39,18 @@ export const errorColumns = (onDelete: (word: string) => Promise<void>): ColumnD
         </Button>
       )
     },
-    cell: ({ row }) => {
-      return <span className="flex justify-center">{row.original.errorCount} </span>
-    },
   },
   {
     accessorKey: 'errorChar',
     header: '易错字母',
-    size: 100,
+    size: 80,
     cell: ({ row }) => {
       return (
         <p>
           {(row.getValue('errorChar') as string[]).map((char, index) => (
-            <kbd className="flex justify-center" key={`${char}-${index}`}>
-              {char + ' '}
-            </kbd>
+            <kbd key={`${char}-${index}`}>{char + ' '}</kbd>
           ))}
         </p>
-      )
-    },
-  },
-  {
-    accessorKey: 'delete',
-    header: '',
-    size: 40,
-    cell: ({ row }) => {
-      return (
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger>
-              <DeleteIcon className="cursor-pointer" onClick={() => onDelete(row.original.word)} />
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Delete Records</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
       )
     },
   },

@@ -1,5 +1,7 @@
 import { TypingContext } from '../../store'
 import InfoBox from './InfoBox'
+import { isTuiModeAtom } from '@/store'
+import { useAtomValue } from 'jotai'
 import { useContext } from 'react'
 
 export default function Speed() {
@@ -10,6 +12,21 @@ export default function Speed() {
   const secondsString = seconds < 10 ? '0' + seconds : seconds + ''
   const minutesString = minutes < 10 ? '0' + minutes : minutes + ''
   const inputNumber = state.chapterData.correctCount + state.chapterData.wrongCount
+  const isTuiMode = useAtomValue(isTuiModeAtom)
+
+  if (isTuiMode) {
+    return (
+      <div className="tui-status" aria-label="typing status">
+        <span>
+          time {minutesString}:{secondsString}
+        </span>
+        <span>keys {inputNumber}</span>
+        <span>wpm {state.timerData.wpm}</span>
+        <span>ok {state.chapterData.correctCount}</span>
+        <span>acc {state.timerData.accuracy}%</span>
+      </div>
+    )
+  }
 
   return (
     <div className="my-card flex w-3/5 rounded-xl bg-white p-4 py-10 opacity-50 transition-colors duration-300 dark:bg-gray-800">

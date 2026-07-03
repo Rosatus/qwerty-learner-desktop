@@ -1,4 +1,3 @@
-import DropdownExport from './DropdownExport'
 import ErrorRow from './ErrorRow'
 import type { ISortType } from './HeadWrongNumber'
 import HeadWrongNumber from './HeadWrongNumber'
@@ -6,7 +5,7 @@ import Pagination, { ITEM_PER_PAGE } from './Pagination'
 import RowDetail from './RowDetail'
 import { currentRowDetailAtom } from './store'
 import type { groupedWordRecords } from './type'
-import { db, useDeleteWordRecord } from '@/utils/db'
+import { db } from '@/utils/db'
 import type { WordRecord } from '@/utils/db/record'
 import * as ScrollArea from '@radix-ui/react-scroll-area'
 import { useAtomValue } from 'jotai'
@@ -21,8 +20,6 @@ export function ErrorBook() {
   const [sortType, setSortType] = useState<ISortType>('asc')
   const navigate = useNavigate()
   const currentRowDetail = useAtomValue(currentRowDetailAtom)
-  const { deleteWordRecord } = useDeleteWordRecord()
-  const [reload, setReload] = useState(false)
 
   const onBack = useCallback(() => {
     navigate('/')
@@ -87,12 +84,7 @@ export function ErrorBook() {
 
         setGroupedRecords(groups)
       })
-  }, [reload])
-
-  const handleDelete = async (word: string, dict: string) => {
-    await deleteWordRecord(word, dict)
-    setReload((prev) => !prev)
-  }
+  }, [])
 
   return (
     <>
@@ -108,18 +100,13 @@ export function ErrorBook() {
               <span className="basis-2/12">单词</span>
               <span className="basis-6/12">释义</span>
               <HeadWrongNumber className="basis-1/12" sortType={sortType} setSortType={setSort} />
-              <span className="basis-1/12">词典</span>
-              <DropdownExport renderRecords={sortedRecords} />
+              <span className="basis-2/12">词典</span>
             </div>
             <ScrollArea.Root className="flex-1 overflow-y-auto pt-5">
               <ScrollArea.Viewport className="h-full  ">
                 <div className="flex flex-col gap-3">
                   {renderRecords.map((record) => (
-                    <ErrorRow
-                      key={`${record.dict}-${record.word}`}
-                      record={record}
-                      onDelete={() => handleDelete(record.word, record.dict)}
-                    />
+                    <ErrorRow key={`${record.dict}-${record.word}`} record={record} />
                   ))}
                 </div>
               </ScrollArea.Viewport>

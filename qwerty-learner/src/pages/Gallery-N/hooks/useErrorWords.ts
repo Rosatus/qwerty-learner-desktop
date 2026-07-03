@@ -19,7 +19,7 @@ export type TErrorWordData = {
   latestErrorTime: number
 }
 
-export default function useErrorWordData(dict: Dictionary, reload: boolean) {
+export default function useErrorWordData(dict: Dictionary) {
   const { data: wordList, error, isLoading } = useSWR(dict?.url, wordListFetcher)
 
   const [errorWordData, setErrorData] = useState<TErrorWordData[]>([])
@@ -82,7 +82,7 @@ export default function useErrorWordData(dict: Dictionary, reload: boolean) {
 
         setErrorData(res)
       })
-  }, [dict.id, wordList, reload])
+  }, [dict.id, wordList])
 
   return { errorWordData, isLoading, error }
 }

@@ -1,7 +1,7 @@
 import Tooltip from '@/components/Tooltip'
 import { SoundIcon } from '@/components/WordPronunciationIcon/SoundIcon'
 import useSpeech from '@/hooks/useSpeech'
-import { fontSizeConfigAtom, isTextSelectableAtom, pronunciationConfigAtom } from '@/store'
+import { fontSizeConfigAtom, isTextSelectableAtom, isTuiModeAtom, pronunciationConfigAtom } from '@/store'
 import { useAtomValue } from 'jotai'
 import { useCallback, useMemo } from 'react'
 
@@ -15,6 +15,8 @@ export type TranslationProps = {
 export default function Translation({ trans, showTrans = true, onMouseEnter, onMouseLeave }: TranslationProps) {
   const pronunciationConfig = useAtomValue(pronunciationConfigAtom)
   const fontSizeConfig = useAtomValue(fontSizeConfigAtom)
+  const isTuiMode = useAtomValue(isTuiModeAtom)
+  const fontSize = isTuiMode ? Math.min(fontSizeConfig.translateFont, 15) : fontSizeConfig.translateFont
   const isShowTransRead = window.speechSynthesis && pronunciationConfig.isTransRead
   const speechOptions = useMemo(() => ({ volume: pronunciationConfig.transVolume }), [pronunciationConfig.transVolume])
   const { speak, speaking } = useSpeech(trans, speechOptions)
@@ -30,7 +32,7 @@ export default function Translation({ trans, showTrans = true, onMouseEnter, onM
         className={`max-w-4xl text-center font-sans transition-colors duration-300 dark:text-white dark:text-opacity-80 ${
           isShowTransRead && 'pl-8'
         } ${isTextSelectable && 'select-text'}`}
-        style={{ fontSize: fontSizeConfig.translateFont.toString() + 'px' }}
+        style={{ fontSize: fontSize.toString() + 'px' }}
       >
         {showTrans ? trans : '\u00A0'}
       </span>

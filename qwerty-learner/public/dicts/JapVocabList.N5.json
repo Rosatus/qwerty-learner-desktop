@@ -65,7 +65,7 @@
     {
         "name": "sukunai",
         "trans": [
-            "few, little"
+            "a few"
         ],
         "notation": "少(すく)ない"
     },
@@ -254,7 +254,7 @@
     {
         "name": "tanomu",
         "trans": [
-            "to ask, to request"
+            "to ask"
         ],
         "notation": "頼(たの)む"
     },
@@ -485,14 +485,14 @@
     {
         "name": "hanbun",
         "trans": [
-            "half"
+            "half minute"
         ],
         "notation": "半分(はんぶん)"
     },
     {
         "name": "futoi",
         "trans": [
-            "fat, thick"
+            "fat"
         ],
         "notation": "太(ふと)い"
     },
@@ -709,7 +709,7 @@
     {
         "name": "sekken",
         "trans": [
-            "soap"
+            "Economy"
         ],
         "notation": "せっけん"
     },
@@ -905,7 +905,7 @@
     {
         "name": "nukui",
         "trans": [
-            "lukewarm"
+            "luke warm"
         ],
         "notation": "温(ぬく)い"
     },
@@ -1465,7 +1465,7 @@
     {
         "name": "koppu",
         "trans": [
-            "cup, glass"
+            "cop, police officer"
         ],
         "notation": "コップ"
     },
@@ -1864,7 +1864,7 @@
     {
         "name": "ichigatsu",
         "trans": [
-            "January"
+            "one month"
         ],
         "notation": "一月(いちがつ)"
     },
@@ -2025,7 +2025,7 @@
     {
         "name": "otearai",
         "trans": [
-            "bathroom, toilet"
+            "bathroom"
         ],
         "notation": "お手洗(てあら)い"
     },
@@ -2186,7 +2186,7 @@
     {
         "name": "kurai",
         "trans": [
-            "gloomy"
+            "Gloomy"
         ],
         "notation": "暗(くら)い"
     },
@@ -2207,7 +2207,7 @@
     {
         "name": "surippa",
         "trans": [
-            "slippers"
+            "Slippers"
         ],
         "notation": "スリッパ"
     },
@@ -2361,7 +2361,7 @@
     {
         "name": "suki",
         "trans": [
-            "like"
+            "Likeable"
         ],
         "notation": "好(す)き"
     },
@@ -3628,7 +3628,7 @@
     {
         "name": "kaban",
         "trans": [
-            "bag, briefcase"
+            "bag, basket"
         ],
         "notation": "鞄(かばん)"
     },
@@ -4027,7 +4027,7 @@
     {
         "name": "ichinichi",
         "trans": [
-            "one day"
+            "first of month"
         ],
         "notation": "一(いち)日(にち)"
     },
@@ -4594,7 +4594,7 @@
     {
         "name": "tsurai",
         "trans": [
-            "painful"
+            "Spicy"
         ],
         "notation": "辛(つら)い"
     },

@@ -107,7 +107,9 @@ export class ChapterRecord implements IChapterRecord {
   }
 
   get inputAccuracy() {
-    return Math.round((this.correctCount / this.correctCount + this.wrongCount) * 100)
+    const inputSum = this.correctCount + this.wrongCount
+    if (inputSum === 0) return 0
+    return Math.round((this.correctCount / inputSum) * 100)
   }
 
   get wordAccuracy() {

@@ -101,7 +101,7 @@
             "西"
         ],
         "usphone": "wɛst",
-        "ukphone": "wɛst"
+        "phone": "wɛst"
     },
     {
         "name": "famous",
@@ -677,7 +677,7 @@
             "发明"
         ],
         "usphone": "ɪnˈvɛn.ʃən",
-        "ukphone": "ɪnˈven.ʃən"
+        "uk": "ɪnˈven.ʃən"
     },
     {
         "name": "invent",
