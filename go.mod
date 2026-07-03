@@ -1,4 +1,4 @@
-module github.com/no-src/go-qwerty-learner
+module github.com/Rosatus/qwerty-learner-desktop
 
 go 1.20
 

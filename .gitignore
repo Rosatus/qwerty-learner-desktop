@@ -24,5 +24,8 @@ go.work
 .vscode/
 bin/
 .run/
+.local/
 webdist/build
 go-qwerty-learner
+qwerty-learner-desktop
+qwerty-learner-desktop.exe

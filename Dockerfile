@@ -3,10 +3,9 @@ FROM node:latest AS web-dist
 WORKDIR /webwork
 
 COPY . .
-RUN git submodule update --init --remote
 WORKDIR /webwork/qwerty-learner
-RUN yarn install
-RUN yarn run build
+RUN npx yarn@1.22.22 install
+RUN npx yarn@1.22.22 build
 
 FROM golang:latest AS build
 
@@ -20,7 +19,7 @@ COPY --from=web-dist /webwork/qwerty-learner/build webdist
 
 RUN echo $(git rev-parse main) >internal/version/commit
 
-RUN go build -v -o . ./...
+RUN go build -v -o qwerty-learner-desktop ./...
 
 FROM alpine:latest
 
@@ -29,6 +28,6 @@ EXPOSE 9097
 
 ENV PATH=$PATH:/app
 
-COPY --from=build /gowork/go-qwerty-learner .
+COPY --from=build /gowork/qwerty-learner-desktop .
 
 WORKDIR /workspace

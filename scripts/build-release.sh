@@ -11,11 +11,11 @@ echo -e "$(git rev-parse main)\c" >internal/version/commit
 
 ############################## build-web ##############################
 
-git submodule update --init --remote
 cd qwerty-learner
-yarn install
-yarn run build
+npx yarn@1.22.22 install
+npx yarn@1.22.22 build
 cd ../
+rm -rf webdist/build
 cp -r qwerty-learner/build webdist
 
 ############################## build-web ##############################
@@ -26,18 +26,18 @@ cp -r qwerty-learner/build webdist
 export GOOS=linux
 export GOARCH=amd64
 
-# build go-qwerty-learner
-go build -v -o . ./...
+# build qwerty-learner-desktop
+go build -v -o qwerty-learner-desktop ./...
 
 export GO_QWERTY_LEARNER_RELEASE_GO_VERSION=$(go version | awk '{print $3}')
-export GO_QWERTY_LEARNER_RELEASE_VERSION=$(./go-qwerty-learner -v | awk 'NR==1 {print $3}')
+export GO_QWERTY_LEARNER_RELEASE_VERSION=$(./qwerty-learner-desktop -v | awk 'NR==1 {print $3}')
 
-# release path, for example, go_qwerty_learner_go1.20.2_amd64_linux_v0.1.0
-export GO_QWERTY_LEARNER_RELEASE="go_qwerty_learner_${GO_QWERTY_LEARNER_RELEASE_GO_VERSION}_${GOARCH}_${GOOS}_${GO_QWERTY_LEARNER_RELEASE_VERSION}"
+# release path, for example, qwerty_learner_desktop_go1.20.2_amd64_linux_v0.1.0
+export GO_QWERTY_LEARNER_RELEASE="qwerty_learner_desktop_${GO_QWERTY_LEARNER_RELEASE_GO_VERSION}_${GOARCH}_${GOOS}_${GO_QWERTY_LEARNER_RELEASE_VERSION}"
 
 rm -rf "$GO_QWERTY_LEARNER_RELEASE"
 mkdir "$GO_QWERTY_LEARNER_RELEASE"
-mv go-qwerty-learner "$GO_QWERTY_LEARNER_RELEASE/"
+mv qwerty-learner-desktop "$GO_QWERTY_LEARNER_RELEASE/"
 
 # linux release archive
 tar -zcvf "$GO_QWERTY_LEARNER_RELEASE.tar.gz" "$GO_QWERTY_LEARNER_RELEASE"
@@ -52,14 +52,14 @@ rm -rf "$GO_QWERTY_LEARNER_RELEASE"
 export GOOS=windows
 export GOARCH=amd64
 
-# build go-qwerty-learner
-go build -v -o . ./...
+# build qwerty-learner-desktop
+go build -v -o qwerty-learner-desktop.exe ./...
 
-# release path, for example, go_qwerty_learner_go1.20.2_amd64_windows_v0.1.0
-export GO_QWERTY_LEARNER_RELEASE="go_qwerty_learner_${GO_QWERTY_LEARNER_RELEASE_GO_VERSION}_${GOARCH}_${GOOS}_${GO_QWERTY_LEARNER_RELEASE_VERSION}"
+# release path, for example, qwerty_learner_desktop_go1.20.2_amd64_windows_v0.1.0
+export GO_QWERTY_LEARNER_RELEASE="qwerty_learner_desktop_${GO_QWERTY_LEARNER_RELEASE_GO_VERSION}_${GOARCH}_${GOOS}_${GO_QWERTY_LEARNER_RELEASE_VERSION}"
 
 mkdir "$GO_QWERTY_LEARNER_RELEASE"
-mv go-qwerty-learner.exe "$GO_QWERTY_LEARNER_RELEASE/"
+mv qwerty-learner-desktop.exe "$GO_QWERTY_LEARNER_RELEASE/"
 
 # windows release archive
 zip -r "$GO_QWERTY_LEARNER_RELEASE.zip" "$GO_QWERTY_LEARNER_RELEASE"
@@ -74,15 +74,15 @@ rm -rf "$GO_QWERTY_LEARNER_RELEASE"
 export GOOS=darwin
 export GOARCH=amd64
 
-# build go-qwerty-learner
-go build -v -o . ./...
+# build qwerty-learner-desktop
+go build -v -o qwerty-learner-desktop ./...
 
-# release path, for example, go_qwerty_learner_go1.20.2_amd64_darwin_v0.1.0
-export GO_QWERTY_LEARNER_RELEASE="go_qwerty_learner_${GO_QWERTY_LEARNER_RELEASE_GO_VERSION}_${GOARCH}_${GOOS}_${GO_QWERTY_LEARNER_RELEASE_VERSION}"
+# release path, for example, qwerty_learner_desktop_go1.20.2_amd64_darwin_v0.1.0
+export GO_QWERTY_LEARNER_RELEASE="qwerty_learner_desktop_${GO_QWERTY_LEARNER_RELEASE_GO_VERSION}_${GOARCH}_${GOOS}_${GO_QWERTY_LEARNER_RELEASE_VERSION}"
 
 rm -rf "$GO_QWERTY_LEARNER_RELEASE"
 mkdir "$GO_QWERTY_LEARNER_RELEASE"
-mv go-qwerty-learner "$GO_QWERTY_LEARNER_RELEASE/"
+mv qwerty-learner-desktop "$GO_QWERTY_LEARNER_RELEASE/"
 
 # macOS release archive
 tar -zcvf "$GO_QWERTY_LEARNER_RELEASE.tar.gz" "$GO_QWERTY_LEARNER_RELEASE"

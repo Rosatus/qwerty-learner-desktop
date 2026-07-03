@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
-git submodule update --init --remote
 cd qwerty-learner
-yarn install
-yarn run build
+npx yarn@1.22.22 install
+npx yarn@1.22.22 build
 cd ../
+rm -rf webdist/build
 cp -r qwerty-learner/build webdist
-go build
+go build -o qwerty-learner-desktop ./...
 
-echo -e "\ngo-qwerty-learner build success"
+echo -e "\nqwerty-learner-desktop build success"

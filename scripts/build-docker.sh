@@ -16,8 +16,8 @@ docker pull golang:latest
 # set GOPROXY environment variable
 # GOPROXY=https://goproxy.cn
 
-# set the go-qwerty-learner docker image name by GO_QWERTY_LEARNER_IMAGE_NAME variable
-GO_QWERTY_LEARNER_IMAGE_NAME=nosrc/go-qwerty-learner
+# set the qwerty-learner-desktop docker image name by GO_QWERTY_LEARNER_IMAGE_NAME variable
+GO_QWERTY_LEARNER_IMAGE_NAME=ghcr.io/rosatus/qwerty-learner-desktop
 
 # set the go-qwerty-learner docker image tag by GO_QWERTY_LEARNER_IMAGE_TAG variable
 GO_QWERTY_LEARNER_IMAGE_TAG=latest
@@ -36,8 +36,8 @@ docker build --build-arg GOPROXY=$GOPROXY -t $GO_QWERTY_LEARNER_IMAGE_NAME:$GO_Q
 # remove dangling images
 docker image prune -f
 
-# run a container to print the go-qwerty-learner version
-docker run -it --rm --name running-go-qwerty-learner-version $GO_QWERTY_LEARNER_IMAGE_NAME:$GO_QWERTY_LEARNER_IMAGE_TAG go-qwerty-learner -v
+# run a container to print the qwerty-learner-desktop version
+docker run -it --rm --name running-qwerty-learner-desktop-version $GO_QWERTY_LEARNER_IMAGE_NAME:$GO_QWERTY_LEARNER_IMAGE_TAG qwerty-learner-desktop -v
 
-# push the image to the DockerHub
+# push the image to a container registry
 # docker push $GO_QWERTY_LEARNER_IMAGE_NAME:$GO_QWERTY_LEARNER_IMAGE_TAG

@@ -1,12 +1,12 @@
 @echo off
 
-git submodule update --init --remote
 pushd qwerty-learner
-call yarn install
-call yarn run build
+call npx yarn@1.22.22 install
+call npx yarn@1.22.22 build
 popd
+rmdir /S /Q webdist\build 2>nul
 xcopy qwerty-learner\build webdist\build /E /Y /I
-go build
+go build -o qwerty-learner-desktop.exe ./...
 
 echo.
-echo "go-qwerty-learner build success"
+echo "qwerty-learner-desktop build success"
