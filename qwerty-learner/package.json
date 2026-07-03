@@ -121,7 +121,7 @@
     "git-last-commit": "^1.0.1",
     "husky": "^8.0.0",
     "jotai-babel": "0.2.0",
-    "lint-staged": "^13.1.2",
+    "lint-staged": "^17.0.8",
     "postcss": "8.5.16",
     "prettier": "^2.8.4",
     "prettier-plugin-tailwindcss": "^0.2.7",
