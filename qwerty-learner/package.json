@@ -99,7 +99,7 @@
     "@svgr/plugin-jsx": "^7.0.0",
     "@tailwindcss/forms": "0.5.11",
     "@tauri-apps/cli": "2.11.1",
-    "@trivago/prettier-plugin-sort-imports": "^4.1.1",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/canvas-confetti": "1.9.0",
     "@types/echarts": "^4.9.18",
     "@types/file-saver": "2.0.7",
