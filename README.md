@@ -139,6 +139,8 @@ go build ./...
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the narrow contribution scope of this fork.
 
+Upstream Qwerty Learner source is included through `git subtree` under `qwerty-learner/`. Maintainer notes for occasional upstream imports are in [docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md).
+
 ## Security And Privacy
 
 The app is designed for local practice. It does not require credentials for normal use. Avoid committing local build artifacts, generated packages, browser profiles, exported practice data, or any personal dictionary files that contain private content.

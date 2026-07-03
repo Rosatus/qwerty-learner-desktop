@@ -139,6 +139,8 @@ go build ./...
 
 这个 fork 的有限贡献范围见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+上游 Qwerty Learner 源码通过 `git subtree` 放在 `qwerty-learner/` 目录下。偶尔同步上游的维护说明见 [docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)。
+
 ## 安全和隐私
 
 应用面向本地练习，正常使用不需要凭证。不要提交本地构建产物、安装包、浏览器 profile、导出的练习数据，或包含私人内容的自定义词典。
